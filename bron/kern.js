@@ -10,7 +10,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const wake=()=>{try{ac??=new AudioContext();ac.resume()}catch{}};
 function beep(f,d=.12,type='triangle',v=.2,to=f){if(mute||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
 const tune=a=>a.forEach((f,i)=>setTimeout(()=>beep(f,.22),i*130));
-const oink=()=>{for(let i=0;i<5;i++)setTimeout(()=>beep(105+i*9,.05,'sawtooth',.22,70),i*42);setTimeout(()=>beep(130,.16,'sawtooth',.2,240),260)};
+const knor=()=>{for(let i=0;i<5;i++)setTimeout(()=>beep(105+i*9,.05,'sawtooth',.22,70),i*42);setTimeout(()=>beep(130,.16,'sawtooth',.2,240),260)};
 const goed=()=>beep(740,.08),fout=()=>beep(140,.25,'sawtooth');
 function lees(){try{const u=new SpeechSynthesisUtterance([...app.querySelectorAll('[data-lees]')].map(e=>e.innerText).join('. '));u.lang='nl-NL';u.rate=.95;u.pitch=.7;speechSynthesis.cancel();speechSynthesis.speak(u)}catch{}}
 
@@ -23,8 +23,8 @@ const chip=t=>`<span class="chip" style="background:${TC[t]}">${esc(S.teams[t].n
 const pool=()=>Object.keys(G).filter(k=>!S.opt.off.includes(k)&&(!G[k].s||S.opt[G[k].s]));
 const est=()=>{const p=pool(),n=S.teams.length;if(!p.length)return 0;return S.opt.rounds*(p.reduce((a,k)=>a+(G[k].all?G[k].d+12:n*(G[k].d+9)),0)/p.length+5)/60};
 const put=(h,play)=>{playing=!!play;const b=S.ph==='setup'?'':`<div class="bar">${LOGO}<i></i>${S.plan&&S.ph!=='end'?`<strong>${S.q[S.i]?.sd?'Bezwaarprocedure':`Ronde ${Math.min(S.plan.length,(S.q[S.i]??S.q.at(-1)).r+1)} van ${S.plan.length}`}</strong>`:''}${play?'':`<button type="button" data-a="lees">Lees voor</button><button type="button" data-a="mute">Geluid ${mute?'uit':'aan'}</button><button type="button" data-a="full">Volledig scherm</button><button type="button" data-a="quit">Stoppen</button>`}</div>`;app.innerHTML=b+h;shown=performance.now()};
-const vel=(brief,pig,extra='')=>put(`<main class="vel"><div class="brief">${brief}</div><img class="groot" src="${IMG[pig]}" alt="">${extra}</main>`);
-const PIGS=['truus','knor','pluis','truus'],pigFor=i=>PIGS[i%PIGS.length];
+const vel=(brief,pig,extra='')=>put(`<main class="vel"><div class="brief">${brief}</div><img class="big" src="${IMG[pig]}" alt="">${extra}</main>`);
+const PIGS=['peppa','papa','pluis','peppa'],pigFor=i=>PIGS[i%PIGS.length];
 const GO=(a,t)=>`<button class="knop" type="button" data-go data-a="${a}">${t}<small>spatiebalk</small></button>`;
 
 const V={
@@ -44,12 +44,12 @@ setup(){const y=scrollY,o=S.opt,m=est(),P=(k,v,t)=>`<button type="button" data-a
  <section class="grijs" id="games" style="margin:0"><div class="in"><h2>Belangrijke minigames</h2><div class="tiles">${Object.entries(G).map(([k,g])=>`<button type="button" data-a="tog" data-k="${k}" aria-pressed="${!o.off.includes(k)&&(!g.s||o[g.s])}"><svg viewBox="0 0 48 48" aria-hidden="true">${g.i}</svg><span>${g.n}</span><small>${g.s?(g.s==='cam'?'met camera':'met microfoon'):g.all?'allemaal tegelijk':'om de beurt'}</small></button>`).join('')}</div></div></section>
  <footer><div class="in">De Beschonkendienst bestaat niet. Dit is een parodie voor een huisfeestje en geen alcoholtest. Als er gedronken is, rijdt niemand, ook de winnaar niet.</div></footer>`);scrollTo(0,y)},
 hand(){const q=S.q[S.i],g=G[q.g],ts=q.teams;
- vel(`${msg?`<p style="color:var(--red);font-weight:700">${esc(msg)}</p>`:''}<dl><dt>Betreft</dt><dd data-lees>${q.sd?'Gelijkspel, beslissende ronde':g.n}</dd>${q.all?'':`<dt>Namens</dt><dd>${chip(q.t)}</dd>`}</dl><h1 data-lees>${q.all?'Iedereen naar het toetsenbord':esc(player(q.t,q))+', u bent geselecteerd'}</h1><p data-lees>${g.u}</p>${q.all?`<div class="keys">${ts.map(t=>`<span class="key" style="background:${TC[t]}"><kbd>${KEYS[t]}</kbd>${esc(player(t,q))}</span>`).join('')}</div>`:''}<div class="rij">${GO('play','Beginnen')}${q.sd?'':'<button class="wit" type="button" data-a="ander">Andere minigame</button>'}</div>`,pigFor(S.i));msg='';if(S.i%2===0)oink()},
+ vel(`${msg?`<p style="color:var(--red);font-weight:700">${esc(msg)}</p>`:''}<dl><dt>Betreft</dt><dd data-lees>${q.sd?'Gelijkspel, beslissende ronde':g.n}</dd>${q.all?'':`<dt>Namens</dt><dd>${chip(q.t)}</dd>`}</dl><h1 data-lees>${q.all?'Iedereen naar het toetsenbord':esc(player(q.t,q))+', u bent geselecteerd'}</h1><p data-lees>${g.u}</p>${q.all?`<div class="keys">${ts.map(t=>`<span class="key" style="background:${TC[t]}"><kbd>${KEYS[t]}</kbd>${esc(player(t,q))}</span>`).join('')}</div>`:''}<div class="rij">${GO('play','Beginnen')}${q.sd?'':'<button class="wit" type="button" data-a="ander">Andere minigame</button>'}</div>`,pigFor(S.i));msg='';if(S.i%2===0)knor()},
 turn(){const q=S.q[S.i],L=S.last,nx=S.q[S.i+1],same=nx&&nx.r===q.r&&!nx.sd&&!q.sd,lb=same?'Volgende: '+esc(player(nx.t,nx)):nx?'Bekijk de tussenstand':'Naar de uitslag';
  if(q.all)return vel(`<h2 data-lees>${q.sd?'Uitspraak op bezwaar':'Voorlopige aanslag'}</h2><div class="st">${[...L].sort((a,b)=>b.p-a.p||b.raw-a.raw).map(l=>`<div><b>${chip(l.t)}<span>${q.sd?'':'+'+l.p}</span></b><small>${esc(player(l.t,q))}: ${l.x}</small></div>`).join('')}</div>${GO('next',lb)}`,pigFor(S.i+1));
- const l=L[0];vel(`<h2>Voorlopige aanslag voor ${esc(player(q.t,q))}</h2><div class="cijfer" style="color:${TC[q.t]}" data-lees>${l.p}</div><p data-lees><strong>strafpunten van de 100. ${roast(l.p)}.</strong></p><p data-lees>${l.x}</p>${GO('next',lb)}`,l.p>50?'knor':'truus',l.p>=85?'<div class="stempel">Beschonken</div>':l.p<15?'<div class="stempel" style="border-color:var(--l);color:var(--l)">Verdacht</div>':'')},
+ const l=L[0];vel(`<h2>Voorlopige aanslag voor ${esc(player(q.t,q))}</h2><div class="cijfer" style="color:${TC[q.t]}" data-lees>${l.p}</div><p data-lees><strong>strafpunten van de 100. ${roast(l.p)}.</strong></p><p data-lees>${l.x}</p>${GO('next',lb)}`,l.p>50?'papa':'peppa',l.p>=85?'<div class="stempel">Beschonken</div>':l.p<15?'<div class="stempel" style="border-color:var(--l);color:var(--l)">Verdacht</div>':'')},
 board(){const o=rank(),d=total(o[0])-total(o[1]);vel(`<h2>Tussenstand</h2><h1 data-lees>${d?esc(S.teams[o[0]].name)+' is het wazigst':'Nog helemaal gelijk'}</h1>${bars(o)}${GO('hand','Volgende ronde')}`,pigFor(S.i+2))},
-end(){const o=rank(),w=S.win;vel(`<h2>Definitieve aanslag ${new Date().getFullYear()}</h2><h1 data-lees>${esc(S.teams[w].name)} is het meest fucked up</h1>${bars(o)}<p data-lees>${S.sdn?'Vastgesteld na bezwaar. ':''}Boete: ${esc(S.opt.straf.trim()||'geen')}. Bezwaar maken kan niet.</p><div class="rij">${GO('again','Revanche')}<button class="wit" type="button" data-a="home">Naar de startpagina</button></div>`,'knor','<div class="stempel">Naar de klote</div>')}
+end(){const o=rank(),w=S.win;vel(`<h2>Definitieve aanslag ${new Date().getFullYear()}</h2><h1 data-lees>${esc(S.teams[w].name)} is het meest fucked up</h1>${bars(o)}<p data-lees>${S.sdn?'Vastgesteld na bezwaar. ':''}Boete: ${esc(S.opt.straf.trim()||'geen')}. Bezwaar maken kan niet.</p><div class="rij">${GO('again','Revanche')}<button class="wit" type="button" data-a="home">Naar de startpagina</button></div>`,'papa','<div class="stempel">Naar de klote</div>')}
 };
 const G_n=s=>Object.values(G).filter(g=>g.s===s).length;
 const estTxt=m=>m?`${S.opt.rounds} ${S.opt.rounds===1?'ronde':'rondes'}, ongeveer ${Math.max(1,Math.round(m))} ${Math.round(m)<=1?'minuut':'minuten'}`:'Zet eerst minstens één minigame aan';
@@ -70,7 +70,7 @@ function finish(res){const q=S.q[S.i];res.forEach(l=>{l.p=Math.round(cl(l.p*S.op
 function next(){const q=S.q[S.i++],nx=S.q[S.i];if(nx)return go(nx.r===q.r?'hand':'board');
  let tied;if(q.sd){const m=Math.max(...S.last.map(l=>l.raw));tied=S.last.filter(l=>l.raw===m).map(l=>l.t)}else{const m=Math.max(...S.teams.map((_,t)=>total(t)));tied=S.teams.map((_,t)=>t).filter(t=>total(t)===m)}
  if(tied.length>1){S.q.push({r:S.plan.length-1,g:'af',all:true,teams:tied,sd:++S.sdn});return go('hand')}
- S.win=tied[0];go('end');tune([392,523,659,784,1047]);setTimeout(oink,900)}
+ S.win=tied[0];go('end');tune([392,523,659,784,1047]);setTimeout(knor,900)}
 
 async function media(kind){return navigator.mediaDevices.getUserMedia(kind==='cam'?{video:{width:{ideal:640},height:{ideal:480},facingMode:'user'}}:{audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
 const WHY=e=>e?.name==='NotFoundError'?'Er is geen apparaat gevonden.':'Geef toestemming in de browser. Werkt het niet, probeer het dan in Chrome.';
@@ -105,7 +105,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&stop)go('h
 
 // varkens die door beeld lopen
 function gast(){setTimeout(gast,R(5000,11000));if(document.hidden||S.ph==='setup'||matchMedia('(prefers-reduced-motion:reduce)').matches||(playing&&!S.opt.afl)||(playing&&G[S.q[S.i].g].s==='cam'))return;
- const i=new Image();i.src=IMG[['truus','kop','big','knor'][RI(0,3)]];i.className='gast';i.style.zIndex=playing?50:1;i.alt='';const h=R(18,playing?30:42);i.style.height=h+'vh';document.body.append(i);
+ const i=new Image();i.src=IMG[['peppa','kop','george','papa'][RI(0,3)]];i.className='gast';i.style.zIndex=playing?50:1;i.alt='';const h=R(18,playing?30:42);i.style.height=h+'vh';document.body.append(i);
  const L=Math.random()<.5,m=L?1:-1,y=R(20,70);i.style.top=y+'vh';i.style[L?'left':'right']='0';
  const w=innerWidth*1.1+innerHeight*.5,off=-h*1.1;
- const a=i.animate(Array.from({length:13},(_,k)=>({transform:`translate(calc(${m*off}vh + ${m*w*k/12}px),${k%2?-3:0}vh) rotate(${k%2?9:-9}deg)`})),{duration:R(4500,8000)});a.onfinish=()=>i.remove();if(Math.random()<.5)oink()}
+ const a=i.animate(Array.from({length:13},(_,k)=>({transform:`translate(calc(${m*off}vh + ${m*w*k/12}px),${k%2?-3:0}vh) rotate(${k%2?9:-9}deg)`})),{duration:R(4500,8000)});a.onfinish=()=>i.remove();if(Math.random()<.5)knor()}

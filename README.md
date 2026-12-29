@@ -20,8 +20,6 @@ De losse bestanden staan in `bron/`. Pas daar iets aan en maak `index.html` opni
 python3 bron/bouw.py
 ```
 
-De varkens zijn getekend met `bron/varkens-tekenen.html`.
-
 ## Goed om te weten
 
 Dit is een parodie. De Beschonkendienst bestaat niet en heeft niets met de overheid te maken. Het is ook geen alcoholtest: als er gedronken is, rijdt niemand.
