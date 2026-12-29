@@ -12,6 +12,10 @@ Open `index.html` in Chrome. Als GitHub Pages aanstaat, kan het ook direct via d
 
 Camera en microfoon staan uit tot je ze aanzet bij Instellingen. Beeld en geluid blijven in de browser en worden niet opgeslagen. Ze werken alleen via `https` of `localhost`.
 
+## Rijmcontrole
+
+In `rijmcontrole/` staat een tweede, los spel: rappen op de beat, 1 tegen 1 of als toernooi. Zie [de uitleg](rijmcontrole/README.md).
+
 ## Aanpassen
 
 De losse bestanden staan in `bron/`. Pas daar iets aan en maak `index.html` opnieuw met:
