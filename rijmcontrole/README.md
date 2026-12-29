@@ -32,7 +32,7 @@ Een YouTube-nummer tik je de eerste keer in: druk op spatie op tel 1 en tik door
 
 ## Eigen woorden
 
-Op de pagina kan het bij Woorden: één groep rijmwoorden per regel, met komma's ertussen. Met de deel-link neem je ze mee naar een andere computer.
+Op de pagina kan het bij Woorden: één groep rijmwoorden per regel, met komma's ertussen. Met de knop "Kopieer link met deze woorden" neem je ze mee naar een andere computer.
 
 De vaste woorden staan in `js/woorden.js`, in dezelfde vorm.
 
