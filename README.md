@@ -67,11 +67,11 @@ Kies het aantal rondes (1 tot 20), hoe streng de controle is, welke minigames me
 
 ## Ook leuk: Rijmcontrole
 
-Rappen op de beat, 1 tegen 1 of als toernooi. Het rijmwoord staat op het scherm, jij vult de regel in. [Lees de uitleg](rijmcontrole/README.md).
+Rappen op de beat, 1 tegen 1 of als toernooi. Het rijmwoord staat op het scherm, jij vult de regel in. [Lees de uitleg](https://github.com/Roman-James/rijmcontrole).
 
-<a href="https://roman-james.github.io/beschonkendienst/rijmcontrole/"><img src="screenshots/rijmcontrole.webp" width="700" alt="Twee varkens in een rapbattle met rijmwoorden op het scherm"></a>
+<a href="https://roman-james.github.io/rijmcontrole/"><img src="screenshots/rijmcontrole.webp" width="700" alt="Twee varkens in een rapbattle met rijmwoorden op het scherm"></a>
 
-<a href="https://roman-james.github.io/beschonkendienst/rijmcontrole/"><img src="screenshots/knop-rijm.png" height="48" alt="Speel Rijmcontrole"></a>
+<a href="https://roman-james.github.io/rijmcontrole/"><img src="screenshots/knop-rijm.png" height="48" alt="Speel Rijmcontrole"></a>
 
 <details>
 <summary><b>Zelf aanpassen of zonder de link spelen</b></summary>
